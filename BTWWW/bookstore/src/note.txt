@@ -1,0 +1,193 @@
+Tôi đang làm bài tập ôn tập môn Lập trình WWW (Java).
+Hãy đóng vai trò là một senior Java Spring Boot developer và hướng dẫn tôi chi tiết từng bước để hoàn thành toàn bộ project từ đầu đến cuối bằng IntelliJ IDEA.
+
+Yêu cầu của tôi:
+
+* Hướng dẫn từ khởi tạo project cho đến khi chạy hoàn chỉnh.
+* Viết code đầy đủ theo mô hình thực tế, dễ hiểu cho sinh viên.
+* Giải thích cấu trúc thư mục, chức năng từng file và luồng hoạt động của hệ thống.
+* Sử dụng Spring Boot + Spring Security + Spring Data JPA + MySQL.
+* Giao diện dùng Thymeleaf (hoặc React nếu bạn thấy phù hợp hơn và dễ mở rộng hơn).
+* IDE sử dụng: IntelliJ IDEA.
+* Build tool: Maven.
+* Database: MySQL.
+
+Đề bài của tôi:
+
+Xây dựng website bán sách sử dụng:
+
+* Spring Boot
+* Spring Security
+* Spring Data JPA
+* MySQL
+* Spring AI để gọi AI provider như Gemini, Groq, ChatGPT hoặc DeepSeek.
+
+Hệ thống có 2 vai trò:
+
+1. Admin
+
+* Đăng nhập
+* Xem danh sách sách
+* Thêm sách
+* Sửa sách
+* Xóa sách
+
+2. User
+
+* Đăng ký tài khoản
+* Đăng nhập
+* Xem danh sách sách
+* Tìm kiếm sách theo tên
+* Mua sách
+* Thanh toán
+
+Yêu cầu bảo mật:
+
+* Mật khẩu phải được mã hóa
+* Phân quyền đúng theo vai trò
+* /admin/** chỉ ADMIN được truy cập
+* User thường chỉ được dùng chức năng xem, tìm kiếm, mua sách, thanh toán
+
+Cấu trúc database:
+
+Bảng users:
+
+* id
+* username
+* password
+* role
+
+Bảng books:
+
+* id
+* title
+* author
+* price
+* quantity
+* cover_image
+
+Bảng orders:
+
+* id
+* user_id
+* order_date
+* total_amount
+* status
+
+Bảng order_items:
+
+* id
+* order_id
+* book_id
+* quantity
+* price
+
+Yêu cầu giao diện:
+
+* Trang đăng nhập
+* Trang đăng ký
+* Trang danh sách sách
+* Trang quản trị sách cho Admin
+* Trang tìm kiếm sách
+* Trang mua sách / thanh toán
+
+Tôi muốn bạn hướng dẫn theo từng giai đoạn rõ ràng:
+
+PHẦN 1: Khởi tạo project
+
+* Cách tạo project Spring Boot trong IntelliJ
+* Chọn dependency nào và vì sao
+* Cấu hình pom.xml
+* Cấu hình application.properties
+* Kết nối MySQL
+
+PHẦN 2: Thiết kế database
+
+* Viết file SQL hoàn chỉnh
+* Giải thích quan hệ giữa các bảng
+* Vẽ sơ đồ quan hệ nếu cần
+
+PHẦN 3: Xây dựng backend
+
+* Entity
+* Repository
+* Service
+* Controller
+* DTO nếu cần
+* Validation
+* Exception handling
+* Giải thích rõ luồng xử lý
+
+PHẦN 4: Spring Security
+
+* Cấu hình SecurityFilterChain
+* PasswordEncoder
+* Login / Logout
+* Role ADMIN và USER
+* Phân quyền URL
+* Giải thích cơ chế authentication và authorization
+
+PHẦN 5: Giao diện
+
+* Thiết kế giao diện đẹp hơn mức tối thiểu
+* Responsive cơ bản
+* Navbar
+* Sidebar admin
+* Hiển thị ảnh sách
+* Form validation
+* Bootstrap hoặc Tailwind CSS
+
+PHẦN 6: Chức năng nâng cao đơn giản
+Ngoài yêu cầu tối thiểu, hãy bổ sung thêm vài chức năng đơn giản để project hoàn chỉnh hơn:
+
+* Giỏ hàng
+* Phân trang danh sách sách
+* Upload ảnh sách
+* Lịch sử đơn hàng
+* Thống kê số lượng sách
+* Dashboard admin đơn giản
+* Thông báo thành công/thất bại
+* Tìm kiếm nâng cao
+
+PHẦN 7: Tích hợp AI
+
+* Tích hợp Spring AI
+* Kết nối Gemini API hoặc Groq API
+* Tạo chức năng AI gợi ý sách
+* Hướng dẫn cách lấy API key
+* Giải thích luồng hoạt động AI
+
+PHẦN 8: Hoàn thiện project
+
+* Kiểm tra lỗi thường gặp
+* Cách chạy project
+* Cách test toàn bộ chức năng
+* Cách đóng gói source code
+* Cách chuẩn bị file nộp bài
+
+Khi trả lời:
+
+* Hãy chia thành nhiều bước nhỏ.
+* Mỗi bước cần có:
+
+  * Giải thích
+  * Code đầy đủ
+  * Vị trí đặt file
+  * Ý nghĩa code
+* Nếu code dài thì chia nhiều phần.
+* Luôn ưu tiên cách làm dễ hiểu cho sinh viên mới học Spring Boot.
+* Hãy dùng cấu trúc project chuẩn thực tế.
+* Hãy viết code sạch, hiện đại và dễ bảo trì.
+
+
+
+chỉ mới ở bước 2 sau khi ấn vào install package org.springframework.ai.chat.client does not exist
+và nếu tiếp tục sang bước 3 thì: "C:\Program Files\java\jdk-21\bin\java.exe" "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2026.1\lib\idea_rt.jar=61713" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath T:\BTWWW\bookstore\target\classes com.example.bookstore.BookstoreApplication
+Error: Could not find or load main class com.example.bookstore.BookstoreApplication
+Caused by: java.lang.ClassNotFoundException: com.example.bookstore.BookstoreApplication
+
+
+Bước 8.3 — Tài khoản mặc định
+Vai tròUsernamePasswordAdminadminadmin123
+Bước 8.4 — Kiểm tra các chức năng
+Chức năngURLTrang chủ / Danh sách sáchhttp://localhost:8080/booksĐăng kýhttp://localhost:8080/auth/registerĐăng nhậphttp://localhost:8080/auth/loginAdmin panelhttp://localhost:8080/adminGiỏ hànghttp://localhost:8080/cartAI tư vấnhttp://localhost:8080/ai/suggest
